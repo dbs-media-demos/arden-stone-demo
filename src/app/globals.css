@@ -2175,6 +2175,7 @@ html[data-loader="exit"] .biz-loader[data-exit="draft"] .biz-loader__logo {
     width: 9.5rem;
     color: var(--bronze-text);
     rotate: -6deg;
+    transform-origin: 85% 50%;
     opacity: 0;
     pointer-events: none;
   }
@@ -2205,7 +2206,7 @@ html[data-loader="exit"] .biz-loader[data-exit="draft"] .biz-loader__logo {
   @keyframes stamp-press {
     0% {
       opacity: 0;
-      transform: scale(1.7) translateY(-6px);
+      transform: scale(1.35) translateY(-5px);
     }
     55% {
       opacity: 0.95;

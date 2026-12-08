@@ -7,7 +7,7 @@ import { L, areasOf, num, type Biz } from "@/lib/biz-core";
 
 function Card({ r, className, area }: { r: Review; className?: string; area?: string }) {
   return (
-    <figure className={clsx("flex h-full flex-col justify-between rounded-sm border border-line bg-bg p-7 phone:p-4", className)}>
+    <figure className={clsx("flex h-full flex-col overflow-clip justify-between rounded-sm border border-line bg-bg p-7 phone:p-4", className)}>
       <div>
         <div className="flex items-center justify-between gap-3">
           <div className="flex flex-col gap-1.5">

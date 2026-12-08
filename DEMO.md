@@ -16,6 +16,7 @@
   - Pinned "renovation journey": five stages (consultation, design & 3D, permits, build, handover), with the room going from sketch to blueprint to framing to finished.
   - Cost estimator: room type, size, finish level and extras give an animated price range and timeline, which carry into the contact form.
   - Work gallery with animated filters (GSAP Flip) and shared-element morphs into case studies (React ViewTransition).
+  - Niche touches (8 Dec 2026): each services card, as it lands, gets a pencil elevation of its room (gable, kitchen run, bath niche, pergola, fireplace wall, Tudor gable; `sections/Elevations.tsx`) drawn over the photo's corner, which then settles into the photo; a tape measure under the estimator's size slider and the finish level's sample chip from the 3D board; a plumb line that drops and settles on each project card's edge; a pencil-line divider with a spirit level on the before/after (bubble centred at 50%); a "12-month check" stamp pressed onto each review. Labels are 12 px+ on phones and 13-14 px on desktop.
   - Also: sticky stacking service cards, horizontal project reel, workshop film, material marquee, drafted DFW map, footer image trail, multi-step contact form, live "Open now" badge.
 - Lighthouse (mobile, home):
   - Live noindexed demo: P 83 / A 100 / BP 100 / SEO 69. SEO fails only on "blocked from indexing", which is intentional.
