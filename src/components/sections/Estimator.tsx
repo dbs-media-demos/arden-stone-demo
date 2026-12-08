@@ -38,6 +38,34 @@ function Tween({ value, format }: { value: number; format: (n: number) => string
   return <span ref={ref}>{format(value)}</span>;
 }
 
+/** The finish level's sample: a 160 px crop of that sample on the 3D materials board's still (public/images/samples). */
+const CHIPS: Record<string, { src: string; name: string }> = {
+  considered: { src: "/images/samples/chip-terrazzo.webp", name: "Stone terrazzo" },
+  refined: { src: "/images/samples/chip-fluted-oak.webp", name: "Fluted oak" },
+  bespoke: { src: "/images/samples/chip-calacatta.webp", name: "Calacatta marble" },
+};
+
+/**
+ * A tape measure under the size slider: the case sits at the start, the blade runs out to the thumb,
+ * and its marks are fixed to the hook end, so they scroll out of the case as the size grows.
+ * Transform and clip-path only (--p, 0..1).
+ */
+function Tape({ p }: { p: number }) {
+  return (
+    <div className="tape" style={{ "--p": p } as React.CSSProperties} aria-hidden>
+      <div className="tape-blade">
+        <div className="tape-marks">
+          {Array.from({ length: 36 }, (_, i) => (
+            <span key={i}>{i ? i : ""}</span>
+          ))}
+        </div>
+      </div>
+      <span className="tape-hook" />
+      <span className="tape-case" />
+    </div>
+  );
+}
+
 /** Project cost estimator: room type, size and finish level give an animated range. */
 export function Estimator({ compact = false }: { compact?: boolean }) {
   const id = useId();
@@ -97,6 +125,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
             value={size}
             onChange={(e) => setSize(Number(e.target.value))}
           />
+          <Tape p={(size - r.min) / (r.max - r.min)} />
           <div className="label flex justify-between text-faint tabular">
             <span>{commas(r.min)}</span>
             <span>{commas(r.max)}</span>
@@ -104,7 +133,16 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
         </div>
 
         <fieldset>
-          <legend className="label mb-4 text-faint phone:mb-2">03 · Finish level</legend>
+          <legend className="mb-4 flex w-full items-center justify-between gap-4 phone:mb-2">
+            <span className="label text-faint">03 · Finish level</span>
+            <span className="finish-chip" aria-live="polite">
+              <span key={finish} className="finish-chip-in">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a 160 px sample, already its final size */}
+                <img src={CHIPS[finish].src} alt="" width={160} height={160} loading="lazy" decoding="async" />
+                <span className="label">{CHIPS[finish].name}</span>
+              </span>
+            </span>
+          </legend>
           <div className="grid gap-2 phone:gap-1.5 sm:grid-cols-3 phone:grid-cols-3">
             {FINISHES.map((f) => (
               <label key={f.id} className="cursor-pointer">
