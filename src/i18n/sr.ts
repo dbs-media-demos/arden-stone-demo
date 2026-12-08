@@ -74,6 +74,7 @@ export const sr: Record<string, string> = {
   "One accountable team carries your house from first sketch to final styling, so the finished home feels as if it had always been this way.":
     "Jedan odgovoran tim vodi vašu kuću od prve skice do završnog uređenja, pa gotov dom deluje kao da je oduvek bio takav.",
   "Typical investment": "Cena",
+  Elevation: "Izgled",
   Timeline: "Trajanje",
   "8 – 14 months": "8 – 14 meseci",
   Explore: "Pogledajte",

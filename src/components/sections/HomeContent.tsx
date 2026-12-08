@@ -256,7 +256,10 @@ export function HomeContent({ biz = defaultBiz, hero = "3d", children }: { biz?:
         </SectionHead>
         <div className="mt-16 phone:mt-4">
           <ServiceStack
+            metric={sr}
+            elevationLabel={t("Elevation")}
             items={SERVICES.map((s) => ({
+              slug: s.slug,
               href: `/services/${s.slug}`,
               sheet: s.sheet,
               title: s.title,

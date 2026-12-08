@@ -2,16 +2,44 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { ElevationSvg } from "@/components/sections/Elevations";
 import { prefersReducedMotion, useDesktopGSAP } from "@/lib/motion";
 import type { Pic } from "@/lib/images";
 import { Arrow } from "@/components/ui/Button";
 
-export type StackItem = { href: string; sheet: string; title: string; lede: string; price: string; duration: string; image: Pic };
+export type StackItem = { slug: string; href: string; sheet: string; title: string; lede: string; price: string; duration: string; image: Pic };
 
-/** Sticky cards that stack on top of each other; the covered card sinks back and dims. Phones: a swipe row of the same cards. */
-export function ServiceStack({ items }: { items: StackItem[] }) {
+/**
+ * Sticky cards that stack on top of each other; the covered card sinks back and dims. As each card
+ * lands, a pencil elevation of its room type (Elevations) is drawn over the photo's corner on an ivory
+ * veil, line by line, then the veil lifts and the drawing settles faintly into the photo. CSS does the
+ * drawing (`.elev`); this only says when. Phones: a swipe row of the same cards, no drawings.
+ */
+export function ServiceStack({ items, metric, elevationLabel = "Elevation" }: { items: StackItem[]; metric?: boolean; elevationLabel?: string }) {
   const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const cards = root.current?.querySelectorAll<HTMLElement>("[data-card]");
+    if (!cards?.length) return;
+    if (!("IntersectionObserver" in window)) {
+      cards.forEach((c) => c.setAttribute("data-drawn", ""));
+      return;
+    }
+    // A card "lands" once its top is in the upper 45% of the screen (it is sticky, so IO sees where it really is)
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.setAttribute("data-drawn", "");
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: "0px 0px -55% 0px" },
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, []);
 
   useDesktopGSAP(
     ({ gsap, whenIdle }, contextSafe) => {
@@ -80,6 +108,17 @@ export function ServiceStack({ items }: { items: StackItem[] }) {
                   quality={75}
                   className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
                 />
+                <div className="elev phone:hidden" aria-hidden>
+                  <span className="elev-veil" />
+                  <div className="elev-sheet">
+                    <ElevationSvg slug={s.slug} metric={metric} />
+                    <span className="elev-cap">
+                      <span className="elev-title label block">
+                        <span>{elevationLabel}</span> · <span className="tabular">{s.sheet}</span> · <span className="tabular">1:50</span>
+                      </span>
+                    </span>
+                  </div>
+                </div>
               </div>
             </Link>
             <div data-card-shade className="pointer-events-none absolute inset-0 bg-ink opacity-0" aria-hidden />
