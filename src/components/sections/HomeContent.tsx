@@ -200,7 +200,7 @@ export function HomeContent({ biz = defaultBiz, hero = "3d", children }: { biz?:
                   <dd className="font-display text-[clamp(3rem,6vw,5.5rem)] leading-none tabular phone:text-[2.5rem]">
                     <Counter value={s.value} suffix={s.suffix} />
                   </dd>
-                  <dt className="label mt-3 text-faint phone:mt-1">{s.label}</dt>
+                  <dt className="label label-lg mt-3 text-faint phone:mt-1">{s.label}</dt>
                 </div>
               ))}
             </dl>
@@ -233,7 +233,7 @@ export function HomeContent({ biz = defaultBiz, hero = "3d", children }: { biz?:
             />
           </Reveal>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 phone:mt-3 phone:gap-2">
-            <p className="label text-faint">
+            <p className="label label-lg text-faint">
               {biz.preview ? linen.title : `${linen.title} · ${linen.duration} · ${linen.budget}`}
             </p>
             <TextLink href={`/work/${linen.slug}`}>Read the project</TextLink>

@@ -65,7 +65,7 @@ export function QuoteForm() {
           {L(biz, "Thank you", "Hvala")}, {d.name.trim().split(" ")[0]}.
         </p>
         <p className="mt-2 text-[0.9375rem] leading-[1.45] text-ivory/75">{L(biz, "We call you within one working day to arrange a free home visit.", "Pozvaćemo vas u roku od jednog radnog dana da dogovorimo besplatnu posetu.")}</p>
-        <p className="label mt-4 text-ivory/50">{biz.preview ? L(biz, "Preview: this form doesn’t send anything.", "Pregled: ovaj obrazac ništa ne šalje.") : "Concept site: this form doesn’t send anything."}</p>
+        <p className="label mt-4 text-ivory/70">{biz.preview ? L(biz, "Preview: this form doesn’t send anything.", "Pregled: ovaj obrazac ništa ne šalje.") : "Concept site: this form doesn’t send anything."}</p>
       </div>
     );
   }

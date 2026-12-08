@@ -84,8 +84,8 @@ export function BeforeAfter({ before, after, beforeLabel = "Before", afterLabel 
         <Image src={before.src} alt={before.alt} fill sizes={sizes} quality={75} className="object-cover" />
       </div>
 
-      <span className="label pointer-events-none absolute top-4 left-4 rounded-sm bg-ink/80 px-2.5 py-1.5 text-ivory">{beforeLabel}</span>
-      <span className="label pointer-events-none absolute top-4 right-4 rounded-sm bg-ivory/90 px-2.5 py-1.5 text-ink">{afterLabel}</span>
+      <span className="label label-lg pointer-events-none absolute top-4 left-4 rounded-sm bg-ink/80 px-2.5 py-1.5 text-ivory">{beforeLabel}</span>
+      <span className="label label-lg pointer-events-none absolute top-4 right-4 rounded-sm bg-ivory/90 px-2.5 py-1.5 text-ink">{afterLabel}</span>
 
       {/* Handle: a pencil line with a small spirit level on it; the bubble drifts off as the line leaves the middle
           and settles between its marks when the slider rests at 50% */}

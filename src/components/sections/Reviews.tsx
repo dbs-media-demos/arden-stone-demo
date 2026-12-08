@@ -10,7 +10,7 @@ function Card({ r, className, area }: { r: Review; className?: string; area?: st
       <div>
         <div className="flex items-center justify-between">
           <Stars value={r.rating} />
-          <span className="label text-faint">{r.date}</span>
+          <span className="label label-lg text-faint">{r.date}</span>
         </div>
         <blockquote className="mt-5 text-[1.02rem] leading-relaxed text-fg/90 phone:mt-2 phone:text-[0.9375rem] phone:leading-[1.45]">&ldquo;{r.text}&rdquo;</blockquote>
       </div>
@@ -20,7 +20,7 @@ function Card({ r, className, area }: { r: Review; className?: string; area?: st
         </span>
         <span className="phone:min-w-0">
           <span className="block font-medium">{r.name}</span>
-          <span className="label text-faint">
+          <span className="label label-lg text-faint">
             {area ?? r.area} · {r.project}
           </span>
         </span>

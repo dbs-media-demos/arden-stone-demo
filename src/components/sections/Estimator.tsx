@@ -179,7 +179,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
 
       <div className="min-w-0 lg:col-span-5">
         <div className="sticky top-[calc(var(--header-h)+1.5rem)] rounded-sm bg-ink p-7 text-ivory phone:static phone:p-5 md:p-10" aria-live="polite">
-          <p className="label text-ivory/60">Estimated investment · {r.label}</p>
+          <p className="label text-ivory/75">Estimated investment · {r.label}</p>
           <p className="mt-4 flex flex-wrap items-baseline font-display text-[clamp(2.5rem,6vw,5rem)] leading-none tabular phone:mt-2">
             <Tween value={result.low} format={money} />
             <span className="mx-2 text-bronze-light">–</span>
@@ -193,13 +193,13 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
           </div>
           <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-ivory/15 pt-6 phone:mt-4 phone:pt-3">
             <div>
-              <dt className="label text-ivory/60">On site</dt>
+              <dt className="label text-ivory/75">On site</dt>
               <dd className="mt-1 font-display text-2xl tabular phone:text-xl">
                 {result.weeks[0]}–{result.weeks[1]} weeks
               </dd>
             </div>
             <div>
-              <dt className="label text-ivory/60">Design phase</dt>
+              <dt className="label text-ivory/75">Design phase</dt>
               <dd className="mt-1 font-display text-2xl phone:text-xl">6–10 weeks</dd>
             </div>
           </dl>

@@ -65,7 +65,7 @@ export function WorkGallery({ items, categories }: { items: GalleryItem[]; categ
             )}
           >
             {c.label}
-            <sup className="label text-[0.6rem] opacity-70">{count(c.id)}</sup>
+            <sup className="label text-[0.75rem] opacity-80">{count(c.id)}</sup>
           </button>
         ))}
       </div>

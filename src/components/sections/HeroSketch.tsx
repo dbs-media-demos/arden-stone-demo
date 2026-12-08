@@ -242,7 +242,7 @@ export function HeroSketch({ slide, children, footer, hero = "3d" }: { slide: He
         </div>
         {!flat && (
           <div data-plate className="hero-plate hidden lg:block">
-            <p className="label">
+            <p className="label label-lg">
               {t("As built")} · <span className="tabular">2024</span>
             </p>
           </div>
@@ -257,16 +257,16 @@ export function HeroSketch({ slide, children, footer, hero = "3d" }: { slide: He
         <div className="pointer-events-none absolute inset-0 z-20 lg:top-[calc(var(--header-h)+0.75rem)] lg:right-[var(--gutter)] lg:bottom-[5.5rem] lg:left-[44%]">
           <div className="absolute bottom-4 left-4 text-ink phone:bottom-3 phone:left-3 md:bottom-6 md:left-6">
             <div className="hero-sheet rounded-sm bg-ivory/88 px-3 py-2 backdrop-blur-sm">
-              <p className="label">
+              <p className="label label-lg">
                 <span className="mr-2 border border-ink/40 px-1">{slide.sheet}</span>
                 {t(slide.room)}
               </p>
-              <p className="label mt-1 text-muted">{slide.place}</p>
+              <p className="label label-lg mt-1 text-muted">{slide.place}</p>
             </div>
           </div>
           {flat && (
             <div data-plate className="build-card absolute right-4 bottom-4 hidden md:right-6 md:bottom-6 lg:block">
-              <p className="label text-muted">
+              <p className="label label-lg text-muted">
                 {t("Build sequence")} · <span className="tabular">{slide.sheet}</span>
               </p>
               <ol className="mt-3">

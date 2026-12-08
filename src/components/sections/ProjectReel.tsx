@@ -140,7 +140,7 @@ export function ProjectReel({
                     />
                   </div>
                 </ViewTransition>
-                <span className="label absolute top-4 left-4 rounded-sm bg-ivory/90 px-2 py-1 phone:top-2.5 phone:left-2.5">{p.tag}</span>
+                <span className="label label-lg absolute top-4 left-4 rounded-sm bg-ivory/90 px-2 py-1 phone:top-2.5 phone:left-2.5">{p.tag}</span>
               </div>
                 <span className="plumb phone:hidden" aria-hidden>
                   <span className="plumb-swing">
@@ -163,9 +163,9 @@ export function ProjectReel({
               </div>
               <div className="mt-5 flex items-baseline justify-between gap-4 phone:mt-2.5 phone:gap-2">
                 <h3 className="display-s transition-colors group-hover:text-accent">{p.title}</h3>
-                <span className="label shrink-0 text-faint tabular">{p.year}</span>
+                <span className="label label-lg shrink-0 text-faint tabular">{p.year}</span>
               </div>
-              <p className="label mt-2 text-muted phone:mt-1">{p.area}</p>
+              <p className="label label-lg mt-2 text-muted phone:mt-1">{p.area}</p>
             </Link>
           ))}
         </div>

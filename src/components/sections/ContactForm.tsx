@@ -131,7 +131,7 @@ export function ContactForm() {
             </li>
           ))}
         </ol>
-        <p className="label mt-10 text-ivory/50">Concept site: this form doesn&rsquo;t send anything.</p>
+        <p className="label mt-10 text-ivory/70">Concept site: this form doesn&rsquo;t send anything.</p>
       </div>
     );
   }

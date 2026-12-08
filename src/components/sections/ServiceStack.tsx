@@ -75,8 +75,8 @@ export function ServiceStack({ items, metric, elevationLabel = "Elevation" }: { 
             <Link href={s.href} data-cursor="Explore" className="group grid min-h-[72svh] md:grid-cols-12">
               <div className="flex flex-col justify-between gap-10 p-6 md:col-span-5 md:p-10 lg:p-14">
                 <div className="flex items-center justify-between">
-                  <span className="label border border-line-strong px-1.5 py-0.5">{s.sheet}</span>
-                  <span className="label text-faint tabular">
+                  <span className="label label-lg border border-line-strong px-1.5 py-0.5">{s.sheet}</span>
+                  <span className="label label-lg text-faint tabular">
                     {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
                   </span>
                 </div>
@@ -86,11 +86,11 @@ export function ServiceStack({ items, metric, elevationLabel = "Elevation" }: { 
                 </div>
                 <dl className="grid grid-cols-2 gap-4 border-t border-line pt-5">
                   <div>
-                    <dt className="label text-faint">Typical investment</dt>
+                    <dt className="label label-lg text-faint">Typical investment</dt>
                     <dd className="mt-1 font-display text-2xl">{s.price}</dd>
                   </div>
                   <div>
-                    <dt className="label text-faint">Timeline</dt>
+                    <dt className="label label-lg text-faint">Timeline</dt>
                     <dd className="mt-1 font-display text-2xl">{s.duration}</dd>
                   </div>
                 </dl>

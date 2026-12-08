@@ -25,7 +25,7 @@ export function MobileBar() {
             />
           </svg>
           <span className="min-w-0 text-left leading-tight">
-            <span className="block text-[0.625rem] font-semibold tracking-[0.14em] uppercase">{t("Call")}</span>
+            <span className="block text-[0.75rem] font-semibold tracking-[0.12em] uppercase">{t("Call")}</span>
             <span className="block truncate text-[0.8125rem] font-medium tabular">{biz.phoneDisplay}</span>
           </span>
         </a>

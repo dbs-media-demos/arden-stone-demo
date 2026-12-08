@@ -149,8 +149,8 @@
   .theme-stone {
     --bg: var(--ivory);
     --fg: var(--ink);
-    --muted: color-mix(in oklab, var(--ink) 66%, var(--ivory));
-    --faint: color-mix(in oklab, var(--ink) 64%, var(--ivory));
+    --muted: color-mix(in oklab, var(--ink) 74%, var(--ivory));
+    --faint: color-mix(in oklab, var(--ink) 76%, var(--ivory));
     --line: color-mix(in oklab, var(--ink) 14%, transparent);
     --line-strong: color-mix(in oklab, var(--ink) 30%, transparent);
     --surface: var(--paper);
@@ -165,8 +165,8 @@
   .theme-ink {
     --bg: var(--ink);
     --fg: var(--ivory);
-    --muted: color-mix(in oklab, var(--ivory) 70%, var(--ink));
-    --faint: color-mix(in oklab, var(--ivory) 60%, var(--ink));
+    --muted: color-mix(in oklab, var(--ivory) 80%, var(--ink));
+    --faint: color-mix(in oklab, var(--ivory) 74%, var(--ink));
     --line: color-mix(in oklab, var(--ivory) 14%, transparent);
     --line-strong: color-mix(in oklab, var(--ivory) 30%, transparent);
     --surface: var(--ink-2);
@@ -226,15 +226,20 @@
   /* Architect's-sheet labels: tiny mono caps. */
   .label {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
     line-height: 1.4;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
+  }
+  /* the labels someone points at on a call: project codes, stat captions, the plate, review details */
+  .label-lg {
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
   }
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--accent);
     display: inline-flex;
@@ -667,7 +672,7 @@
     position: absolute;
     top: 0.375rem;
     left: 0.5rem;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     color: var(--ink);
   }
   @keyframes bar-fill {
@@ -1007,13 +1012,14 @@
     font-size: 1rem;
     line-height: 1.45;
   }
-  .label {
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
+  .label,
+  .label-lg {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
   }
   .eyebrow {
-    font-size: 0.6875rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
   }
   .grain {
     display: none;
@@ -1334,10 +1340,10 @@
     line-height: 1.15;
   }
   .service-stack .label {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
   }
   .service-stack a > div:first-child > span:last-child {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
   }
 
@@ -1734,7 +1740,7 @@ html[data-loader="exit"] .biz-loader[data-exit="draft"] .biz-loader__logo {
   .elev-title {
     margin-top: 0.35rem;
     color: var(--ink);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     opacity: 0;
   }
   .elev-cap {
