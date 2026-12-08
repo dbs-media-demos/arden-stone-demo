@@ -106,7 +106,8 @@ export function ServiceStack({ items, metric, elevationLabel = "Elevation" }: { 
                   fill
                   sizes="(max-width: 767.98px) 45vw, (hover: none) and (max-width: 1023.98px) 30vw, (min-width: 768px) 58vw, 100vw"
                   quality={75}
-                  className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+                  // Its own layer from the start (desktop): a card's photo rastered as the card came under the pinned stack froze it for 80-110 ms
+                  className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] will-change-transform group-hover:scale-[1.04] phone:will-change-auto"
                 />
                 <div className="elev phone:hidden" aria-hidden>
                   <span className="elev-veil" />

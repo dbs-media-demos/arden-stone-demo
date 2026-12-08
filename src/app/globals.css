@@ -1691,7 +1691,10 @@ html[data-loader="exit"] .biz-loader[data-exit="draft"] .biz-loader__logo {
     position: absolute;
     inset: 0;
     background: radial-gradient(98% 90% at 0% 0%, rgb(248 246 242 / 0.95) 58%, rgb(248 246 242 / 0.6) 76%, rgb(248 246 242 / 0) 100%);
-    opacity: 0;
+    /* Its own layer, painted (invisibly) before the card lands: rastering this gradient the moment the veil
+       came up froze the pinned stack for 75-117 ms; this way landing only changes the layer's opacity */
+    will-change: opacity;
+    opacity: 0.002;
   }
   .elev-sheet {
     position: absolute;
