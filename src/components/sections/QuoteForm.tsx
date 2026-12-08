@@ -111,7 +111,7 @@ export function QuoteForm() {
         <label htmlFor={`${id}-details`} className="label text-faint">
           {L(biz, "Tell us about the house", "Recite nam nešto o kući")}
         </label>
-        <textarea id={`${id}-details`} rows={2} value={d.details} onChange={(e) => setD((c) => ({ ...c, details: e.target.value }))} className="field resize-y" />
+        <textarea id={`${id}-details`} rows={2} value={d.details} onChange={(e) => setD((c) => ({ ...c, details: e.target.value }))} className="field resize-y phone:resize-none" />
       </div>
       <button type="submit" className="btn btn-solid w-full">
         <span>{L(biz, "Get a quote", "Zatražite ponudu")}</span>

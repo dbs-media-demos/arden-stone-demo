@@ -223,7 +223,7 @@ export function ContactForm() {
                 value={data.details}
                 onChange={(e) => set("details")(e.target.value)}
                 placeholder="Year built, what you love, what drives you mad, and what you'd like to change."
-                className="field resize-y"
+                className="field resize-y phone:resize-none"
               />
               {err("details")}
             </div>
