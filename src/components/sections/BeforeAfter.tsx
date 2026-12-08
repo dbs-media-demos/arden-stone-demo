@@ -16,7 +16,8 @@ type Props = {
 };
 
 /**
- * Before/after comparison. A native range input sits over the image, so drag,
+ * Before/after comparison. The divider is a pencil line with a small spirit level as its handle (its
+ * bubble centres when the slider rests at 50%). A native range input sits over the image, so drag,
  * touch and keyboard all work and screen readers announce the position.
  * The first time it scrolls into view it sweeps once to show what it does.
  * On phones the visitor drives it with a sideways drag on the photo (touch-action: pan-y),
@@ -86,11 +87,22 @@ export function BeforeAfter({ before, after, beforeLabel = "Before", afterLabel 
       <span className="label pointer-events-none absolute top-4 left-4 rounded-sm bg-ink/80 px-2.5 py-1.5 text-ivory">{beforeLabel}</span>
       <span className="label pointer-events-none absolute top-4 right-4 rounded-sm bg-ivory/90 px-2.5 py-1.5 text-ink">{afterLabel}</span>
 
-      {/* Handle */}
-      <div className="pointer-events-none absolute inset-y-0 left-[var(--pos)] w-px -translate-x-1/2 bg-ivory shadow-[0_0_12px_rgba(0,0,0,0.25)]">
-        <div className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ivory text-ink shadow-lg transition-transform duration-500 group-active:scale-90 phone:h-12 phone:w-12">
-          <svg viewBox="0 0 28 12" className="h-3 w-7" aria-hidden>
-            <path d="M6 1L1 6l5 5M22 1l5 5-5 5M1 6h26" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      {/* Handle: a pencil line with a small spirit level on it; the bubble drifts off as the line leaves the middle
+          and settles between its marks when the slider rests at 50% */}
+      <div className="ba-pencil pointer-events-none absolute inset-y-0 left-[var(--pos)] -translate-x-1/2">
+        <div
+          className="ba-level absolute top-1/2 left-1/2 transition-transform duration-500 group-active:scale-95"
+          data-true={Math.abs(pos - 50) < 0.75 || undefined}
+          style={{ "--tilt": Math.max(-1, Math.min(1, (pos - 50) / 25)) } as React.CSSProperties}
+        >
+          <svg viewBox="0 0 10 10" className="ba-level-arrow" aria-hidden>
+            <path d="M6.5 1.5 3 5l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          </svg>
+          <span className="ba-vial">
+            <span className="ba-bubble" />
+          </span>
+          <svg viewBox="0 0 10 10" className="ba-level-arrow" aria-hidden>
+            <path d="M3.5 1.5 7 5 3.5 8.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
           </svg>
         </div>
       </div>

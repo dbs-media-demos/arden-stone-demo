@@ -2082,3 +2082,82 @@ html[data-loader="exit"] .biz-loader[data-exit="draft"] .biz-loader__logo {
     }
   }
 }
+
+/* ───────── Before/after: a pencil line for the divider, a spirit level for the handle (BeforeAfter) ───────── */
+@layer components {
+  @media (max-width: 767.98px) {
+    .ba-level {
+      font-size: 1rem;
+    }
+  }
+  .ba-pencil {
+    width: 2px;
+    background:
+      repeating-linear-gradient(to bottom, rgb(42 36 31 / 0.92) 0 9px, rgb(42 36 31 / 0.68) 9px 11px, rgb(42 36 31 / 0.86) 11px 23px, rgb(42 36 31 / 0.6) 23px 24px);
+    box-shadow:
+      -1px 0 0 rgb(248 246 242 / 0.55),
+      1px 0 0 rgb(248 246 242 / 0.55),
+      0 0 10px rgb(0 0 0 / 0.18);
+  }
+  .ba-level {
+    --tilt: 0;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    height: 2.1em;
+    padding: 0 0.45em;
+    translate: -50% -50%;
+    border-radius: 0.4em;
+    color: var(--ink);
+    background: linear-gradient(to bottom, #fbf9f5, #ebe5dc);
+    box-shadow:
+      inset 0 0 0 1px rgb(29 25 22 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 1px 2px rgb(29 25 22 / 0.2),
+      0 8px 18px -6px rgb(29 25 22 / 0.45);
+  }
+  .ba-level-arrow {
+    width: 0.7em;
+    height: 0.7em;
+    flex: none;
+  }
+  /* the vial: a little window of spirit with two marks; the bubble rests between them only when level */
+  .ba-vial {
+    position: relative;
+    display: block;
+    width: 3.4em;
+    height: 1em;
+    border-radius: 999px;
+    background:
+      linear-gradient(to right, transparent calc(50% - 0.62em), rgb(29 25 22 / 0.55) calc(50% - 0.62em) calc(50% - 0.62em + 1px), transparent calc(50% - 0.62em + 1px) calc(50% + 0.62em - 1px), rgb(29 25 22 / 0.55) calc(50% + 0.62em - 1px) calc(50% + 0.62em), transparent calc(50% + 0.62em)),
+      linear-gradient(to bottom, #efe1bf, #dcc490 60%, #e8d6ae);
+    box-shadow:
+      inset 0 1px 2px rgb(29 25 22 / 0.35),
+      inset 0 -1px 0 rgb(255 255 255 / 0.5);
+    overflow: hidden;
+  }
+  .ba-bubble {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.05em;
+    height: 0.62em;
+    margin: -0.31em 0 0 -0.525em;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at 40% 35%, #fff 0 30%, rgb(255 253 247 / 0.85) 60%, rgb(255 250 238 / 0.55));
+    box-shadow: inset 0 -1px 1px rgb(126 85 44 / 0.25);
+    transform: translateX(calc(var(--tilt) * 1.15em));
+    transition: transform 0.7s cubic-bezier(0.22, 1.25, 0.36, 1);
+  }
+  .ba-level[data-true] .ba-vial {
+    background:
+      linear-gradient(to right, transparent calc(50% - 0.62em), var(--bronze-text) calc(50% - 0.62em) calc(50% - 0.62em + 1.5px), transparent calc(50% - 0.62em + 1.5px) calc(50% + 0.62em - 1.5px), var(--bronze-text) calc(50% + 0.62em - 1.5px) calc(50% + 0.62em), transparent calc(50% + 0.62em)),
+      linear-gradient(to bottom, #efe1bf, #dcc490 60%, #e8d6ae);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ba-bubble {
+      transition: none;
+    }
+  }
+}
