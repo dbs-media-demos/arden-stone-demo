@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { RatingPill, Stars } from "@/components/ui/Bits";
+import { Stamp } from "@/components/ui/Stamp";
 import { REVIEWS, type Review } from "@/data/studio";
 import { defaultBiz } from "@/lib/biz";
 import { L, areasOf, num, type Biz } from "@/lib/biz-core";
@@ -8,9 +9,13 @@ function Card({ r, className, area }: { r: Review; className?: string; area?: st
   return (
     <figure className={clsx("flex h-full flex-col justify-between rounded-sm border border-line bg-bg p-7 phone:p-4", className)}>
       <div>
-        <div className="flex items-center justify-between">
-          <Stars value={r.rating} />
-          <span className="label label-lg text-faint">{r.date}</span>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col gap-1.5">
+            <Stars value={r.rating} />
+            <span className="label label-lg text-faint">{r.date}</span>
+          </div>
+          {/* every review is taken at the 12-month visit */}
+          <Stamp className="shrink-0" />
         </div>
         <blockquote className="mt-5 text-[1.02rem] leading-relaxed text-fg/90 phone:mt-2 phone:text-[0.9375rem] phone:leading-[1.45]">&ldquo;{r.text}&rdquo;</blockquote>
       </div>

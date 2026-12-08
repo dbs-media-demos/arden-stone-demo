@@ -197,6 +197,9 @@ export const sr: Record<string, string> = {
 
   // Reviews (the six shown on previews)
   Reviews: "Recenzije",
+  "12-month check": "Posle 12 meseci",
+  "Passed · site visit": "U redu · obilazak",
+  "12-month check · Passed · site visit": "Provera posle 12 meseci · U redu · obilazak",
   "Judged at twelve months,": "Ocenjeno posle godinu dana,",
   "not at handover.": "ne na primopredaji.",
   "Client reviews": "Recenzije klijenata",
