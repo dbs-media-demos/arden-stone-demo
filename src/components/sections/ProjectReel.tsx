@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, ViewTransition, type ReactNode } from "react";
+import { useEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
 import clsx from "clsx";
 import { prefersReducedMotion, useDesktopGSAP } from "@/lib/motion";
 import type { Pic } from "@/lib/images";
@@ -13,6 +13,8 @@ export type ReelItem = { slug: string; title: string; area: string; year: number
  * Selected work. Desktop: the section pins and the row of projects slides sideways
  * as you scroll, each photo drifting inside its frame. Phones: the gallery by project type,
  * a native swipe row with the next photo half showing.
+ * As each card slides in (desktop and tablet), a plumb line drops from a pin above the photo, swings
+ * and settles true on the photo's right edge (CSS, `.plumb`; IntersectionObserver sees the GSAP slide).
  */
 export function ProjectReel({
   items,
@@ -34,6 +36,24 @@ export function ProjectReel({
   const track = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const [type, setType] = useState("all");
+
+  useEffect(() => {
+    const cards = root.current?.querySelectorAll<HTMLElement>(".reel-card");
+    if (!cards?.length || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.setAttribute("data-plumb", "");
+          io.unobserve(e.target);
+        }
+      },
+      // well inside the screen, so the drop is seen
+      { rootMargin: "0px -14% 0px 0px", threshold: 0.4 },
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, []);
 
   useDesktopGSAP(
     ({ gsap }) => {
@@ -106,6 +126,7 @@ export function ProjectReel({
               className={clsx("reel-card group w-[82vw] shrink-0 snap-start sm:w-[60vw] lg:w-[38vw]", type !== "all" && !p.types.includes(type) && "phone:hidden")}
               style={{ marginTop: i % 2 ? "3.5rem" : 0 }}
             >
+              <div className="relative">
               <div className="relative aspect-[4/5] overflow-hidden bg-paper phone:aspect-square lg:aspect-[5/6]">
                 <ViewTransition name={`work-${p.slug}`} share="morph" default="none">
                   <div data-drift className="absolute -inset-x-[10%] inset-y-0 phone:inset-x-0">
@@ -120,6 +141,25 @@ export function ProjectReel({
                   </div>
                 </ViewTransition>
                 <span className="label absolute top-4 left-4 rounded-sm bg-ivory/90 px-2 py-1 phone:top-2.5 phone:left-2.5">{p.tag}</span>
+              </div>
+                <span className="plumb phone:hidden" aria-hidden>
+                  <span className="plumb-swing">
+                    <span className="plumb-line" />
+                    <span className="plumb-drop">
+                    <svg className="plumb-bob" viewBox="0 0 14 26">
+                      <defs>
+                        <linearGradient id={`bob-${i}`} x1="0" x2="1">
+                          <stop offset="0" stopColor="#7e552c" />
+                          <stop offset="0.45" stopColor="#d9b07a" />
+                          <stop offset="1" stopColor="#8a5f33" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M5 0 H9 V3 H11 Q13 3 13 6 L7 26 L1 6 Q1 3 3 3 H5 Z" fill={`url(#bob-${i})`} />
+                    </svg>
+                    </span>
+                  </span>
+                  <span className="plumb-pin" />
+                </span>
               </div>
               <div className="mt-5 flex items-baseline justify-between gap-4 phone:mt-2.5 phone:gap-2">
                 <h3 className="display-s transition-colors group-hover:text-accent">{p.title}</h3>

@@ -1956,3 +1956,129 @@ html[data-loader="exit"] .biz-loader[data-exit="draft"] .biz-loader__logo {
     }
   }
 }
+
+/* ───────── Selected work: a plumb line drops from a pin over each card as it slides in, swings and settles
+   true on the photo's right edge (ProjectReel). Transform and opacity only. ───────── */
+@layer components {
+  .plumb {
+    position: absolute;
+    top: -0.85rem;
+    right: 0;
+    width: 0;
+    height: 46%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .plumb-pin {
+    position: absolute;
+    top: -3px;
+    left: -3.5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #e7c79a, var(--bronze) 70%);
+    box-shadow: 0 1px 2px rgb(29 25 22 / 0.4);
+  }
+  .plumb-swing {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+  }
+  .plumb-line {
+    position: absolute;
+    top: 0;
+    left: -0.5px;
+    width: 1px;
+    height: 100%;
+    background: rgb(29 25 22 / 0.8);
+    box-shadow: 1px 0 0 rgb(248 246 242 / 0.45);
+    transform-origin: 50% 0;
+    transform: scaleY(0);
+  }
+  /* the bob rides the end of the line: its box is the line's length, so -100% is the pin */
+  .plumb-drop {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .plumb-bob {
+    position: absolute;
+    top: 100%;
+    left: -8px;
+    width: 16px;
+    height: 30px;
+    filter: drop-shadow(0 3px 3px rgb(29 25 22 / 0.35));
+  }
+  [data-plumb] .plumb-line {
+    animation: plumb-line 0.5s cubic-bezier(0.5, 0, 0.75, 0) both;
+  }
+  [data-plumb] .plumb-drop {
+    animation: plumb-bob 0.5s cubic-bezier(0.5, 0, 0.75, 0) both;
+  }
+  [data-plumb] .plumb-swing {
+    animation: plumb-swing 2.6s ease-out 0.42s both;
+  }
+  @keyframes plumb-line {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes plumb-bob {
+    from {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    12% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  /* a pendulum that loses its swing: it comes to rest exactly on the edge */
+  @keyframes plumb-swing {
+    0% {
+      transform: rotate(0deg);
+    }
+    14% {
+      transform: rotate(6deg);
+    }
+    34% {
+      transform: rotate(-4deg);
+    }
+    52% {
+      transform: rotate(2.4deg);
+    }
+    68% {
+      transform: rotate(-1.3deg);
+    }
+    82% {
+      transform: rotate(0.6deg);
+    }
+    92% {
+      transform: rotate(-0.2deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plumb-line,
+    [data-plumb] .plumb-line {
+      animation: none;
+      transform: none;
+    }
+    .plumb-drop,
+    [data-plumb] .plumb-drop {
+      animation: none;
+      opacity: 1;
+    }
+    [data-plumb] .plumb-swing {
+      animation: none;
+    }
+  }
+}
